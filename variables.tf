@@ -86,24 +86,26 @@ variable "tp_tokens" {
 variable "tp_roles" {
   type = map(object({
     options = optional(object({
-      cert_format             = optional(string)
-      client_idle_timeout     = optional(string)
-      disconnect_expired_cert = optional(bool)
-      desktop_clipboard       = optional(string)
-      enhanced_recording      = optional(list(string))
-      forward_agent           = optional(bool)
-      max_session_ttl         = optional(string)
-      permit_x11_forwarding   = optional(bool)
-      require_session_mfa     = optional(number)
+      cert_format               = optional(string)
+      client_idle_timeout       = optional(string)
+      disconnect_expired_cert   = optional(bool)
+      desktop_clipboard         = optional(bool, false)
+      desktop_directory_sharing = optional(bool, false)
+      enhanced_recording        = optional(list(string))
+      forward_agent             = optional(bool)
+      max_session_ttl           = optional(string)
+      permit_x11_forwarding     = optional(bool)
+      require_session_mfa       = optional(number)
       record_session = optional(object({
         default = optional(string)
         desktop = optional(bool)
         ssh     = optional(string)
       }))
+      ssh_file_copy = optional(bool, false)
       ssh_port_forwarding = optional(object({
-        remote = optional(object({ enabled = optional(bool, false) }))
-        local  = optional(object({ enabled = optional(bool, false) }))
-      }))
+        remote = optional(object({ enabled = optional(bool, false) }), {})
+        local  = optional(object({ enabled = optional(bool, false) }), {})
+      }), {})
     }), {})
     allow = optional(object({
       app_labels             = optional(map(list(string)))
