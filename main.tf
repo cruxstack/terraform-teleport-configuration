@@ -3,10 +3,14 @@ locals {
 
   tp_domain = var.tp_domain
 
-  tp_aws_tokens        = { for k, v in var.tp_tokens : k => v if local.enabled && contains(["iam", "ec2"], v.join_method) }
-  tp_github_tokens     = { for k, v in var.tp_tokens : k => v if local.enabled && contains(["github"], v.join_method) }
-  tp_gitlab_tokens     = { for k, v in var.tp_tokens : k => v if local.enabled && contains(["gitlab"], v.join_method) }
-  tp_spacelift_tokens  = { for k, v in var.tp_tokens : k => v if local.enabled && contains(["spacelift"], v.join_method) }
+  tp_aws_tokens = { for k, v in var.tp_tokens : k => v if local.enabled && contains(["iam", "ec2"], v.join_method) }
+  # tflint-ignore: terraform_unused_declarations
+  tp_github_tokens = { for k, v in var.tp_tokens : k => v if local.enabled && contains(["github"], v.join_method) }
+  # tflint-ignore: terraform_unused_declarations
+  tp_gitlab_tokens = { for k, v in var.tp_tokens : k => v if local.enabled && contains(["gitlab"], v.join_method) }
+  # tflint-ignore: terraform_unused_declarations
+  tp_spacelift_tokens = { for k, v in var.tp_tokens : k => v if local.enabled && contains(["spacelift"], v.join_method) }
+  # tflint-ignore: terraform_unused_declarations
   tp_kubernetes_tokens = { for k, v in var.tp_tokens : k => v if local.enabled && contains(["kubernetes"], v.join_method) }
 
   tp_saml_connectors = var.tp_saml_connector.enabled ? {
